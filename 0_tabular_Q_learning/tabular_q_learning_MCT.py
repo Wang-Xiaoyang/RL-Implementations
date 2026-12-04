@@ -155,7 +155,6 @@ for ii in range(100):
     ep_reward_validation.append(total_reward)
 
 print('game score over 100 eps: ', np.mean(ep_reward_validation))
-final_score.append(np.mean(ep_reward_validation))
 
 
 #--------------------------------------------------------------------------

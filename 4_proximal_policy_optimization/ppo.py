@@ -9,6 +9,7 @@ import torch.nn.functional as F
 import gym
 import numpy as np
 import math
+import os
 import matplotlib.pyplot as plt
 from policy_gradient_entities import policy_network_continuous as policy_network
 from policy_gradient_entities import policy_gradient_comm_func, state_value_network
@@ -90,7 +91,7 @@ def clip(ratio, advs, epsilon):
         if advs[i] >= 0:
             clipped_advs[i] *= min(ratio[i], 1+epsilon)
         else:
-            clipped_advs[i] *= min(ratio[i], 1-epsilon)
+            clipped_advs[i] *= max(ratio[i], 1-epsilon)
     return clipped_advs
 
 # training

@@ -1,0 +1,6 @@
+# Dependencies for running the unit tests (Gym is not needed).
+# On CI PyTorch is installed first from the CPU-only index to keep the download small.
+numpy
+scipy
+torch
+pytest
