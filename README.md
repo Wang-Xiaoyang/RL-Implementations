@@ -1,4 +1,6 @@
 # RL-Implementations
+[![tests](https://github.com/Wang-Xiaoyang/RL-Implementations/actions/workflows/tests.yml/badge.svg)](https://github.com/Wang-Xiaoyang/RL-Implementations/actions/workflows/tests.yml)
+
 Implementations for classic reinforcement learning algorithms, using Gym environment.
 
 ## 0 - Tabular Q Learning
@@ -17,4 +19,15 @@ deep_Q_learning_extension.py: solving CartPole-v0 using improved DQN, here doubl
 
 rewards_double_DQN.png: episode rewards for 10k training episodes using double DQN.
 
+## Tests
+Unit tests for the algorithms' building blocks (replay buffer, action selection, returns and advantages, GAE, the PPO clip objective, model saving) are in `tests/`. GitHub Actions runs them on every push to `master` and on every pull request.
 
+To run them locally:
+
+```
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements-test.txt
+pytest
+```
+
+The scripts start training as soon as they run, so the tests load only their functions and classes (see `tests/helpers.py`) and use a small fake environment in place of Gym. Gym is not needed to run the tests.
