@@ -179,10 +179,6 @@ def test_intrinsic_reward_feeds_state_and_action_to_forward_model(icm):
     assert inputs[0].tolist() == [1.0, 2.0, 0.5]
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "Bug: intrinsic_r measures the forward model's error against the current "
-    "observation `ob`, not the next observation `ob_` that the model is trained "
-    "to predict (ICM, Pathak et al. 2017)."))
 def test_intrinsic_reward_is_prediction_error_on_next_state(icm):
     icm.forward_net = lambda x: torch.zeros(2)
 

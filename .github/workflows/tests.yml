@@ -37,8 +37,7 @@ jobs:
           python -m pip install -r requirements-test.txt
 
       - name: Check that every script compiles
-        # soft_actor_critic.py is a work in progress that does not parse yet.
-        run: python -m compileall -q -x 'soft_actor_critic\.py' .
+        run: python -m compileall -q .
 
       - name: Run unit tests
         run: python -m pytest

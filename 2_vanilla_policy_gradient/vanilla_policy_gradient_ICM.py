@@ -89,9 +89,9 @@ def intrinsic_r(ob, a, ob_):
     # calculated the intrinsic reward as prediction error
     loss = nn.MSELoss(reduction='sum').to(device)
     input_tensor = torch.tensor(np.concatenate((ob, a)), dtype=torch.float32).to(device)
-    ob_tensor = torch.tensor(ob, dtype=torch.float32).to(device)
+    next_ob_tensor = torch.tensor(ob_, dtype=torch.float32).to(device)
     ob_p = forward_net(input_tensor).detach()
-    pred_error = loss(ob_p, ob_tensor)
+    pred_error = loss(ob_p, next_ob_tensor)
     return pred_error.item() # as a number
     
 def model_validate(policy_net):

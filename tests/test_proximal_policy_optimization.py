@@ -150,11 +150,20 @@ def test_clip_does_not_modify_advantages(ppo):
     assert torch.equal(advs, torch.full_like(RATIOS, 2.0))
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "Bug: for negative advantages clip() uses min(ratio, 1 - eps) instead of "
-    "max(ratio, 1 - eps), so even at ratio == 1 the advantage is scaled by 1 - eps "
-    "and, for ratio > 1 - eps, no policy gradient flows from those samples."))
 def test_clip_matches_ppo_objective_for_negative_advantages(ppo):
     advs = torch.full_like(RATIOS, -2.0)
     expected = ppo_clip_objective(RATIOS, advs, EPSILON)
     assert torch.allclose(ppo.clip(RATIOS, advs, EPSILON), expected)
+
+
+@pytest.mark.parametrize("adv", [2.0, -2.0])
+def test_clip_gradient_matches_ppo_objective(ppo, adv):
+    # Samples whose ratio is clipped give no gradient; the others give d(r * A)/dr = A.
+    ratio = RATIOS.clone().requires_grad_()
+    advs = torch.full_like(RATIOS, adv)
+    ppo.clip(ratio, advs, EPSILON).sum().backward()
+
+    reference_ratio = RATIOS.clone().requires_grad_()
+    ppo_clip_objective(reference_ratio, advs, EPSILON).sum().backward()
+
+    assert torch.allclose(ratio.grad, reference_ratio.grad)

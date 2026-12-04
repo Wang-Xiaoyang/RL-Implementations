@@ -182,7 +182,7 @@ for k in range(K):
             next_as, log_next_as = choose_action_batch(states_) # given next states, sample next actions from current policy
             # concatenate states_ and next_as as: next_states_actions
             # concatenate states and actions as: states_actions
-            min_q_target = min(Q_1_target(next_states_actions), Q_2_target(next_states_actions)
+            min_q_target = torch.min(Q_1_target(next_states_actions), Q_2_target(next_states_actions))
             # to test
             q_targets = rewards + GAMMA * (1-done) * (min_q_target - ALPHA * log_next_as)
             # one step of back prop for Qs

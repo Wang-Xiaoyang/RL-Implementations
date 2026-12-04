@@ -20,7 +20,7 @@ deep_Q_learning_extension.py: solving CartPole-v0 using improved DQN, here doubl
 rewards_double_DQN.png: episode rewards for 10k training episodes using double DQN.
 
 ## Tests
-Unit tests for the algorithms' building blocks (replay buffer, action selection, returns and advantages, GAE, the PPO clip objective, model saving) are in `tests/`. GitHub Actions runs them on every push to `master` and on every pull request.
+Unit tests for the algorithms' building blocks (replay buffer, action selection, returns and advantages, GAE, the ICM intrinsic reward, the PPO clip objective, SAC target updates, model saving) are in `tests/`. GitHub Actions runs them on every push to `master` and on every pull request.
 
 To run them locally:
 

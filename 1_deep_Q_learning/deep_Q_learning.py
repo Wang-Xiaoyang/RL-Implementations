@@ -110,7 +110,7 @@ for ii in range(N_EPS):
         batch = memory.sample(BATCH_SIZE)
         # get state, action, reward and the next state
         states = torch.FloatTensor([item[0] for item in batch]).to(device)
-        actions = torch.cuda.LongTensor([item[1] for item in batch]).to(device)
+        actions = torch.LongTensor([item[1] for item in batch]).to(device)
         rewards = torch.FloatTensor([item[2] for item in batch]).to(device)
         states_ = torch.FloatTensor([item[3] for item in batch]).to(device)
         done_flags = [item[4] for item in batch]
